@@ -1,70 +1,99 @@
-# Getting Started with Create React App
+# 🛒 FreshCart
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full e-commerce front-end built with React. Users can register, log in, browse products by category and brand, manage a cart, enter a shipping address and pay online — all backed by the Route e-commerce API.
 
-## Available Scripts
+**Live demo:** [mahmoud-sabry0.github.io/fresh-cart-app](https://mahmoud-sabry0.github.io/fresh-cart-app/)
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- 🔐 **Authentication**: register and log in with form validation (Formik + Yup), token-based sessions and protected routes
+- 🛍️ **Products**: home page with sliders, featured products, full product list and a product details page
+- 🗂️ **Categories & Brands**: browse products by category or brand
+- 🛒 **Cart**: add, remove and update quantities, with a live cart counter
+- 🚚 **Checkout**: shipping address form and online payment through a checkout session
+- 📦 **Orders**: view all previous orders
+- 🔔 Toast notifications, loading spinners and an offline indicator
+- 📱 Responsive UI with Bootstrap
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech Stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Area          | Tech                                                  |
+| ------------- | ----------------------------------------------------- |
+| UI            | React 18, Bootstrap 5, Bootstrap Icons                |
+| Routing       | React Router (`createBrowserRouter`)                  |
+| State         | Context API (cart, user), Redux Toolkit               |
+| Data fetching | Axios, React Query                                    |
+| Forms         | Formik, Yup                                           |
+| UX            | react-slick, react-hot-toast, react-spinners, react-helmet, react-detect-offline |
+| Backend API   | [Route E-commerce API](https://ecommerce.routemisr.com) |
+| Hosting       | GitHub Pages                                          |
 
-### `npm test`
+## Pages
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Route                      | Page                    |
+| -------------------------- | ----------------------- |
+| `/`                        | Home                    |
+| `/products`                | All products            |
+| `/productinfo/:id`         | Product details         |
+| `/categories`              | Categories              |
+| `/brands`                  | Brands                  |
+| `/cart`                    | Cart                    |
+| `/shippingaddress/:cartId` | Shipping & payment      |
+| `/allorders`               | Order history           |
+| `/register`, `/login`      | Authentication          |
+| `*`                        | Not found               |
 
-### `npm run build`
+## Project Structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+src/
+├── Api/              # Axios API helpers
+├── Component/
+│   ├── Context/      # CartContext, UserContext, CounterContext
+│   ├── Layout/       # App shell (Navbar + Outlet + Footer)
+│   ├── ProtectedRoute/
+│   ├── Home/ Products/ ProductInfo/ FeaturedProducts/
+│   ├── Categorirs/ CategorirsSlider/ CategorirsMoving/
+│   ├── Brands/ BrandsPi/
+│   ├── Cart/ ShippingAddress/ Shipping/ AllOrders/
+│   ├── Login/ Register/
+│   ├── MainSlider/ Navbar/ Footar/ Notfound/
+├── Redux/            # Store and slices
+├── imges/            # Static images
+├── App.js            # Routes
+└── index.js
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Getting Started
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Prerequisites
 
-### `npm run eject`
+- Node.js 16+ and npm
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Run locally
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+git clone https://github.com/mahmoud-sabry0/fresh-cart-app.git
+cd fresh-cart-app
+npm install
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Open [http://localhost:3000](http://localhost:3000).
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Scripts
 
-## Learn More
+| Command          | Description                                     |
+| ---------------- | ----------------------------------------------- |
+| `npm start`      | Run the app in development mode                 |
+| `npm run build`  | Production build (also creates `404.html` for SPA routing on GitHub Pages) |
+| `npm run deploy` | Build and publish to GitHub Pages               |
+| `npm test`       | Run tests                                       |
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## License
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+This project is licensed under the [MIT License](LICENSE).
 
-### Code Splitting
+## Author
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Mahmoud Sabry** — [GitHub](https://github.com/mahmoud-sabry0)
