@@ -4,6 +4,8 @@ A full e-commerce front-end built with React. Users can register, log in, browse
 
 **Live demo:** [mahmoud-sabry0.github.io/fresh-cart-app](https://mahmoud-sabry0.github.io/fresh-cart-app/)
 
+![FreshCart home page](1795954591065_image.png)
+
 ## Features
 
 - 🔐 **Authentication**: register and log in with form validation (Formik + Yup), token-based sessions and protected routes
